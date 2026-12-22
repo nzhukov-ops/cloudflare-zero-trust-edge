@@ -1,0 +1,5 @@
+account_id           = "00000000000000000000000000000000"
+zone_id              = "00000000000000000000000000000000"
+domain               = "example.com"
+tunnel_name          = "acme-k8s-edge"
+allowed_email_domain = "example.com"
