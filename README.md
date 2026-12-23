@@ -46,12 +46,12 @@
 
 Publishes public apps and internal dashboards through **Cloudflare's global edge** with **zero open inbound firewall ports**. Everything — Tunnel, DNS, WAF, rate limiting, and Access SSO — is codified in Terraform.
 
-| Challenge | Before | **After (Measured Impact)** |
-| :--- | :--- | :--- |
-| **Exposed Origin IP** | Ports 80/443 open to scanners | **0 open inbound ports** — outbound-only QUIC/HTTP2 tunnel |
-| **API Abuse** | No edge burst protection | **120 req/min rate limit** + automated WAF scanner blocking |
-| **Unprotected Ops UIs** | Weak basic auth on Grafana | **100% SSO-gated** at the edge via Cloudflare Access |
-| **Single Tunnel SPOF** | Outage on single pod restart | **2x HA spread replicas** + PodDisruptionBudget (min 1) |
+| Area | Result |
+| :--- | :--- |
+| **Exposed Origin IP** | **0 open inbound ports** — outbound-only QUIC/HTTP2 tunnel |
+| **API Abuse** | **120 req/min rate limit** + automated WAF scanner blocking |
+| **Unprotected Ops UIs** | **100% SSO-gated** at the edge via Cloudflare Access |
+| **Single Tunnel SPOF** | **2x HA spread replicas** + PodDisruptionBudget (min 1) |
 
 > ☁️ Topic: **cloud** — works cleanly in front of **either** AWS EKS or On-Premises Kubernetes.
 
@@ -60,26 +60,15 @@ Publishes public apps and internal dashboards through **Cloudflare's global edge
 <a id="features"></a>
 ## ✨ Key Features
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### 🛡️ Terraform-Managed Edge
 * **Tunnel &amp; proxied DNS** mapping app, Grafana, and metrics hostnames automatically
 * **Custom WAF rules** blocking sensitive path scanners (.env, .git, wp-admin)
 * **Access SSO policy** gating internal observability UIs by corporate email domain
 
-</td>
-<td valign="top" width="50%">
-
 ### ☸️ Hardened Kubernetes Edge
 * **2x HA cloudflared pods** running non-root with read-only root filesystem
 * **Strict NetworkPolicy** allowing egress only to approved ingress &amp; monitoring ports
 * **Wildcard DNS-01 TLS** automated by cert-manager with ESO-synced API token
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@ Publishes public apps and internal dashboards through **Cloudflare's global edge
 4. **Automate wildcard TLS** via cert-manager DNS-01 without opening port 80.
 
 ```mermaid
-flowchart LR
+flowchart TD
     USER["Users"] --> EDGE["Cloudflare Edge\nWAF · 120 req/min"]
     ENG["Engineers"] --> SSO["Access SSO\n(*.ops.example.com)"]
     EDGE & SSO --> TUN["Outbound Tunnel\n(0 Open Ports)"] --> CFD["2x cloudflared\n(Non-Root · PDB)"]
@@ -104,47 +93,21 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Security &amp; Reliability
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 🚪 Zero Open Inbound Ports
-Firewalls drop all unsolicited inbound 80/443 traffic — origin IP stays hidden.
-
-</td>
-<td valign="top" width="50%">
-
-### 🪪 Edge SSO Enforcement
-Unauthenticated requests stop at Cloudflare before touching cluster pods.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🔒 Scoped Egress Policy
-NetworkPolicy blocks lateral scanning outside exact approved target ports.
-
-</td>
-<td valign="top" width="50%">
-
-### ⚖️ High Availability
-Two spread replicas + PDB ensure zero tunnel downtime during upgrades.
-
-</td>
-</tr>
-</table>
+* **🚪 Zero Open Inbound Ports** — Firewalls drop all unsolicited inbound 80/443 traffic — origin IP stays hidden.
+* **🪪 Edge SSO Enforcement** — Unauthenticated requests stop at Cloudflare before touching cluster pods.
+* **🔒 Scoped Egress Policy** — NetworkPolicy blocks lateral scanning outside exact approved target ports.
+* **⚖️ High Availability** — Two spread replicas + PDB ensure zero tunnel downtime during upgrades.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Quick Start
 
-| Step | Component | Result |
-| :-: | :--- | :--- |
-| **1** | terraform/ | Tunnel, DNS, WAF, Rate Limit &amp; Access SSO live |
-| **2** | manifests/cloudflared-deployment.yaml | 2/2 HA pods Running + PDB active |
-| **3** | manifests/network-policy.yaml &amp; issuer | Egress locked down + DNS-01 ClusterIssuer ready |
+| Step | Details |
+| :--- | :--- |
+| **1 · terraform/** | Tunnel, DNS, WAF, Rate Limit &amp; Access SSO live |
+| **2 · manifests/cloudflared-deployment.yaml** | 2/2 HA pods Running + PDB active |
+| **3 · manifests/network-policy.yaml &amp; issuer** | Egress locked down + DNS-01 ClusterIssuer ready |
 
 <details>
 <summary>📋 <b>View Deployment Commands</b></summary>

@@ -46,12 +46,12 @@
 
 Публикует приложения и внутренние панели через **глобальную сеть Cloudflare** с **нулём открытых входящих портов**. Туннель, DNS, WAF, лимиты запросов и Access SSO полностью описаны в Terraform.
 
-| Задача | Было | **Стало (измеримый эффект)** |
-| :--- | :--- | :--- |
-| **Открытый origin IP** | Порты 80/443 видны сканерам | **0 открытых входящих портов** — исходящий QUIC/HTTP2 туннель |
-| **Абуз API** | Нет ограничения всплесков | **Лимит 120 req/min** + автоматическая блокировка WAF |
-| **Незащищённые UI** | Слабый basic auth на Grafana | **100% за Access SSO** на периметре Cloudflare |
-| **Единая точка отказа** | Простой при рестарте пода | **2x HA реплики** + PodDisruptionBudget (min 1) |
+| Направление | Результат |
+| :--- | :--- |
+| **Открытый origin IP** | **0 открытых входящих портов** — исходящий QUIC/HTTP2 туннель |
+| **Абуз API** | **Лимит 120 req/min** + автоматическая блокировка WAF |
+| **Незащищённые UI** | **100% за Access SSO** на периметре Cloudflare |
+| **Единая точка отказа** | **2x HA реплики** + PodDisruptionBudget (min 1) |
 
 > ☁️ Тег: **cloud** — подходит одинаково для **AWS EKS** и **On-Premises Kubernetes**.
 
@@ -60,26 +60,15 @@
 <a id="features"></a>
 ## ✨ Ключевые возможности
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### 🛡️ Периметр в Terraform
 * **Туннель и proxied DNS** автоматически связывают app, Grafana и метрики
 * **Кастомные правила WAF** блокируют сканеры (.env, .git, wp-admin)
 * **Политика Access SSO** закрывает внутренние панели корпоративным доменом
 
-</td>
-<td valign="top" width="50%">
-
 ### ☸️ Защищённый Edge в Kubernetes
 * **2x HA пода cloudflared** под non-root и с read-only файловой системой
 * **Строгий NetworkPolicy** разрешает egress только в согласованные порты
 * **Wildcard DNS-01 TLS** через cert-manager и токен из ESO
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@
 4. **Автоматизировать wildcard TLS** — cert-manager DNS-01 работает без открытия порта 80.
 
 ```mermaid
-flowchart LR
+flowchart TD
     USER["Пользователи"] --> EDGE["Cloudflare Edge\nWAF · 120 req/min"]
     ENG["Инженеры"] --> SSO["Access SSO\n(*.ops.example.com)"]
     EDGE & SSO --> TUN["Исходящий туннель\n(0 открытых портов)"] --> CFD["2x cloudflared\n(Non-Root · PDB)"]
@@ -104,47 +93,21 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Безопасность и надёжность
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 🚪 Ноль открытых портов
-Фаервол сбрасывает весь входящий трафик 80/443 — реальный IP сервера скрыт.
-
-</td>
-<td valign="top" width="50%">
-
-### 🪪 Проверка SSO на краю
-Неавторизованные запросы останавливаются в Cloudflare до входа в кластер.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🔒 Ограниченный egress
-NetworkPolicy запрещает сканирование сети вне строго разрешённых портов.
-
-</td>
-<td valign="top" width="50%">
-
-### ⚖️ Высокая доступность
-Две разнесённые реплики + PDB сохраняют связь при обновлениях нод.
-
-</td>
-</tr>
-</table>
+* **🚪 Ноль открытых портов** — Фаервол сбрасывает весь входящий трафик 80/443 — реальный IP сервера скрыт.
+* **🪪 Проверка SSO на краю** — Неавторизованные запросы останавливаются в Cloudflare до входа в кластер.
+* **🔒 Ограниченный egress** — NetworkPolicy запрещает сканирование сети вне строго разрешённых портов.
+* **⚖️ Высокая доступность** — Две разнесённые реплики + PDB сохраняют связь при обновлениях нод.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Быстрый старт
 
-| Шаг | Компонент | Результат |
-| :-: | :--- | :--- |
-| **1** | terraform/ | Туннель, DNS, WAF, лимиты и Access SSO активны |
-| **2** | manifests/cloudflared-deployment.yaml | 2/2 HA пода Running + PDB |
-| **3** | manifests/network-policy.yaml и issuer | Изоляция egress + DNS-01 ClusterIssuer |
+| Шаг | Описание |
+| :--- | :--- |
+| **1 · terraform/** | Туннель, DNS, WAF, лимиты и Access SSO активны |
+| **2 · manifests/cloudflared-deployment.yaml** | 2/2 HA пода Running + PDB |
+| **3 · manifests/network-policy.yaml и issuer** | Изоляция egress + DNS-01 ClusterIssuer |
 
 <details>
 <summary>📋 <b>Показать команды развёртывания</b></summary>
