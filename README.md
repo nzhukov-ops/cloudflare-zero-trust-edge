@@ -195,7 +195,7 @@ Update it in Vault; ExternalSecret syncs the rotated token automatically without
   <a href="#faq">faq</a>
 </p>
 
-<p><b>Maintained by <a href="https://nzhukov-ops.github.io">Nick Zhukov</a> (<a href="https://github.com/nzhukov-ops">devops-uz-support</a>) — Senior DevOps Engineer &amp; Infrastructure Architect · Topic: cloud.</b></p>
+<p><b>Maintained by <a href="https://nzhukov-ops.github.io">Nick Zhukov</a> (<a href="https://github.com/nzhukov-ops">nzhukov-ops</a>) — Senior DevOps Engineer &amp; Infrastructure Architect · Topic: cloud.</b></p>
 
 <p><sub>#Cloudflare &nbsp;·&nbsp; #ZeroTrust &nbsp;·&nbsp; #WAF &nbsp;·&nbsp; #Tunnel &nbsp;·&nbsp; #Terraform</sub></p>
 
