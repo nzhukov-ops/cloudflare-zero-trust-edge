@@ -3,7 +3,7 @@
 </div>
 
 <div align="left">
-  ⬅️ Назад к <a href="https://github.com/devops-uz-support/devops-uz-support/blob/main/README.ru.md#track-a"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> cloud &nbsp;·&nbsp; <a href="https://github.com/devops-uz-support/terraform-aws-iac/blob/main/README.ru.md"><b>terraform-aws-iac</b></a> &nbsp;·&nbsp; <a href="https://github.com/devops-uz-support/aws-eks-platform/blob/main/README.ru.md"><b>aws-eks-platform</b></a>
+  ⬅️ Назад к <a href="https://github.com/nzhukov-ops/nzhukov-ops/blob/main/README.ru.md#track-a"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> cloud &nbsp;·&nbsp; <a href="https://github.com/nzhukov-ops/terraform-aws-iac/blob/main/README.ru.md"><b>terraform-aws-iac</b></a> &nbsp;·&nbsp; <a href="https://github.com/nzhukov-ops/aws-eks-platform/blob/main/README.ru.md"><b>aws-eks-platform</b></a>
 </div>
 
 <div align="center">
@@ -22,7 +22,7 @@
 [![IaC](https://img.shields.io/badge/EDGE%20IAC-100%25%20TERRAFORM-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)](#files)
 
 <p>
-  <a href="https://github.com/devops-uz-support/cloudflare-zero-trust-edge/actions/workflows/ci.yml"><img src="https://github.com/devops-uz-support/cloudflare-zero-trust-edge/actions/workflows/ci.yml/badge.svg" alt="Terraform &amp; Manifest CI" /></a>
+  <a href="https://github.com/nzhukov-ops/cloudflare-zero-trust-edge/actions/workflows/ci.yml"><img src="https://github.com/nzhukov-ops/cloudflare-zero-trust-edge/actions/workflows/ci.yml/badge.svg" alt="Terraform &amp; Manifest CI" /></a>
   &nbsp;·&nbsp;
   <img src="https://img.shields.io/badge/CHECKS-TFLINT%20%7C%20VALIDATE%20%7C%20KUBECONFORM-10B981?style=flat-square" alt="Проверки: tflint, validate, kubeconform" />
 </p>
@@ -40,7 +40,7 @@
 <p>
   <a href="#deploy"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20БЫСТРЫЙ%20СТАРТ-0066FF?style=for-the-badge" alt="Быстрый старт" /></a>
   <a href="terraform/main.tf"><img src="https://img.shields.io/badge/СМОТРЕТЬ%20TERRAFORM-181717?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Смотреть Terraform" /></a>
-  <a href="https://github.com/devops-uz-support/devops-uz-support/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
+  <a href="https://github.com/nzhukov-ops/nzhukov-ops/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
 </p>
 
 </div>
@@ -187,15 +187,15 @@ cloudflare-zero-trust-edge/
 <div align="center">
 
 <p>
-  <a href="https://github.com/devops-uz-support/devops-uz-support/blob/main/README.ru.md#track-a">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/devops-uz-support/terraform-aws-iac/blob/main/README.ru.md"><b>terraform-aws-iac</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/devops-uz-support/aws-eks-platform/blob/main/README.ru.md"><b>aws-eks-platform</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/nzhukov-ops/nzhukov-ops/blob/main/README.ru.md#track-a">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/nzhukov-ops/terraform-aws-iac/blob/main/README.ru.md"><b>terraform-aws-iac</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/nzhukov-ops/aws-eks-platform/blob/main/README.ru.md"><b>aws-eks-platform</b></a> &nbsp;·&nbsp;
   <a href="#deploy">запуск</a> &nbsp;·&nbsp;
   <a href="#security">безопасность</a> &nbsp;·&nbsp;
   <a href="#faq">faq</a>
 </p>
 
-<p><b>Автор и архитектор: <a href="https://devops-uz-support.github.io/ru/">Николай Жуков</a> (<a href="https://github.com/devops-uz-support">devops-uz-support</a>) — Senior DevOps Engineer &amp; Infrastructure Architect · Тема: cloud.</b></p>
+<p><b>Автор и архитектор: <a href="https://nzhukov-ops.github.io/ru/">Николай Жуков</a> (<a href="https://github.com/nzhukov-ops">devops-uz-support</a>) — Senior DevOps Engineer &amp; Infrastructure Architect · Тема: cloud.</b></p>
 
 <p><sub>#Cloudflare &nbsp;·&nbsp; #ZeroTrust &nbsp;·&nbsp; #WAF &nbsp;·&nbsp; #Tunnel &nbsp;·&nbsp; #Terraform</sub></p>
 
