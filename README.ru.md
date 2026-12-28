@@ -22,6 +22,12 @@
 [![IaC](https://img.shields.io/badge/EDGE%20IAC-100%25%20TERRAFORM-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)](#files)
 
 <p>
+  <a href="https://github.com/devops-uz-support/cloudflare-zero-trust-edge/actions/workflows/ci.yml"><img src="https://github.com/devops-uz-support/cloudflare-zero-trust-edge/actions/workflows/ci.yml/badge.svg" alt="Terraform &amp; Manifest CI" /></a>
+  &nbsp;·&nbsp;
+  <img src="https://img.shields.io/badge/CHECKS-TFLINT%20%7C%20VALIDATE%20%7C%20KUBECONFORM-10B981?style=flat-square" alt="Проверки: tflint, validate, kubeconform" />
+</p>
+
+<p>
   <a href="#overview">💎 <b>Обзор</b></a> &nbsp;·&nbsp;
   <a href="#features">✨ <b>Возможности</b></a> &nbsp;·&nbsp;
   <a href="#how-it-works">⚡ <b>Как работает</b></a> &nbsp;·&nbsp;
@@ -189,7 +195,7 @@ cloudflare-zero-trust-edge/
   <a href="#faq">faq</a>
 </p>
 
-<p><b>Часть <a href="https://github.com/devops-uz-support/devops-uz-support/blob/main/README.ru.md">DevOps-портфолио</a> — Тег: cloud.</b></p>
+<p><b>Автор и архитектор: <a href="https://devops-uz-support.github.io/ru/">Николай Жуков</a> (<a href="https://github.com/devops-uz-support">devops-uz-support</a>) — Senior DevOps Engineer &amp; Infrastructure Architect · Тема: cloud.</b></p>
 
 <p><sub>#Cloudflare &nbsp;·&nbsp; #ZeroTrust &nbsp;·&nbsp; #WAF &nbsp;·&nbsp; #Tunnel &nbsp;·&nbsp; #Terraform</sub></p>
 
